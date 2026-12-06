@@ -11,8 +11,8 @@ dependencies = [
     "certifi>=2026.11.20",   # CA bundle for the SimpleFIN HTTPS fetch (macOS lacks one)
     # the optional AI step's two providers, imported only by etl/ai/providers.py and only when it calls one; each a
     # release at least 14 days old when pinned, its dependencies locked no newer (uv.lock's exclude-newer)
-    "anthropic==2.12.0",
-    "openai==3.57.0",
+    "anthropic==2.17.0",
+    "openai==3.63.0",
 ]
 
 [project.urls]
