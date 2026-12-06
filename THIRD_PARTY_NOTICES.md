@@ -30,20 +30,20 @@ registry's tarball for the version listed.
 | Package | Version | Licence |
 |---|---|---|
 | @tanstack/react-table | 8.21.3 | MIT |
-| @tanstack/react-virtual | 3.14.2 | MIT |
+| @tanstack/react-virtual | 3.14.28 | MIT |
 | @tanstack/table-core | 8.21.3 | MIT |
-| @tanstack/virtual-core | 3.17.0 | MIT |
+| @tanstack/virtual-core | 3.19.13 | MIT |
 | cookie | 1.1.1 | MIT |
-| dayjs | 1.11.21 | MIT |
+| dayjs | 1.11.23 | MIT |
 | echarts | 5.6.0 | Apache-2.0 |
 | js-tokens | 4.0.0 | MIT |
 | loose-envify | 1.4.0 | MIT |
 | react | 18.3.1 | MIT |
 | react-dom | 18.3.1 | MIT |
-| react-router | 7.17.0 | MIT |
-| react-router-dom | 7.17.0 | MIT |
+| react-router | 7.18.6 | MIT |
+| react-router-dom | 7.18.6 | MIT |
 | scheduler | 0.23.2 | MIT |
-| set-cookie-parser | 2.7.2 | MIT |
+| set-cookie-parser | 2.7.3 | MIT |
 | tslib | 2.3.0 | 0BSD |
 | zrender | 5.6.1 | BSD-3-Clause |
 
@@ -52,20 +52,20 @@ registry's tarball for the version listed.
 | Package | Version | Licence |
 |---|---|---|
 | annotated-types | 0.8.0 | MIT |
-| anthropic | 2.4.0 | Apache-2.0 |
+| anthropic | 2.12.0 | Apache-2.0 |
 | anyio | 4.16.0 | MIT |
-| certifi | 2026.6.17 | MPL-2.0 |
+| certifi | 2026.11.20 | MPL-2.0 |
 | docstring_parser | 0.18.0 | MIT |
 | h11 | 0.16.0 | MIT |
 | httpcore2 | 2.16.0 | BSD-3-Clause |
 | httpx2 | 2.16.0 | BSD-3-Clause |
 | idna | 3.20 | BSD-3-Clause |
 | jiter | 0.18.0 | MIT |
-| openai | 3.44.0 | Apache-2.0 |
+| openai | 3.57.0 | Apache-2.0 |
 | opentelemetry-api | 1.45.2 | Apache-2.0 |
 | pydantic | 2.14.2 | MIT |
 | pydantic_core | 2.50.2 | MIT |
-| PyYAML | 6.0.3 | MIT |
+| PyYAML | 6.0.4 | MIT |
 | sniffio | 1.3.1 | MIT OR Apache-2.0 |
 | truststore | 0.10.5 | MIT |
 | typing-inspection | 0.4.4 | MIT |

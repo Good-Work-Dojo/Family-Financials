@@ -65,8 +65,8 @@ network (`--network none`; only the image builds and the stack stage reach it), 
    `family-financials-etl:rt` by default, and the web image's `web`, `family-financials-web:rt`; the stack test runs
    them by those names in place of the published images `compose.yaml` names by default), built and
    checked as uid 12345, which owns no file in either, one `images:` line per check: the runtime ETL image holds no uv,
-   git, make, curl, dev group, tests, harness tools, documents, config, `.git` or `.env`, and its `.pth` files are
-   exactly the allowed two (the venv's and `ff.pth`: a `.pth` line runs on every interpreter start, so a dependency
+   git, make, curl, dev group, tests, harness tools, documents, config, `.git` or `.env`, and its only `.pth` file is
+   the allowed `ff.pth` (a `.pth` line runs on every interpreter start, so a dependency
    that ships a new one fails the gate until it is read and allowed in `ci.sh`); it validates and ingests
    `examples/minimal` (read-only, into a world-writable `data/`); Python imports the image's own `etl` from a directory
    holding another, with `HOME=/tmp`; supercronic runs; tzdata holds UTC, `America/New_York` and `Pacific/Kiritimati`,

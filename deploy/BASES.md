@@ -6,7 +6,7 @@ decides what is used, and the tag is what a dependency bot follows when it propo
 
 | Dockerfile stage | Image | Tag | Index digest | What the tag pointed at | Read on |
 |---|---|---|---|---|---|
-| `Dockerfile.etl` `uv` | `ghcr.io/astral-sh/uv` | `0.10.11` | `sha256:3472e43b4e738cf911c99d41bb34331280efad54c73b1def654a6227bb59b2b4` | uv 0.10.11, the version `uv.lock` is written with | 2026-11-17 |
+| `Dockerfile.etl` `uv` | `ghcr.io/astral-sh/uv` | `0.13.12` | `sha256:9a080616fc96583cc7014041433121eec66b0e00d255a25b4d9ba81397716fbb` | uv 0.13.12, the version `uv.lock` is written with | 2026-12-06 |
 | `Dockerfile.etl` `python-base` | `python` | `3.12-slim` | `sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b` | `3.12.16-slim-trixie` | 2026-11-17 |
 | `Dockerfile.web` `web-build` | `node` | `24-slim` | `sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54` | Node 24.22.3 on `bookworm-slim` | 2026-11-17 |
 | `Dockerfile.web` `web` | `caddy` | `2` | `sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b` | Caddy 2.11.9 on Alpine | 2026-11-17 |

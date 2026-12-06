@@ -244,9 +244,8 @@ elif args[:1] == ["run"]:
         sys.exit(int(os.environ.get("STUB_IMAGE_CHECK_RC", "0")))
     # the runtime images' stage: each check answers as a sound image does unless its STUB_RT_* / STUB_CADDY_* says
     elif '.endswith(".pth")' in script:
-        # the runtime ETL image's .pth files: the allowed two, or STUB_RT_PTH's list
-        print(os.environ.get("STUB_RT_PTH", "/opt/venv/lib/python3.12/site-packages/_virtualenv.pth\n"
-                                            "/opt/venv/lib/python3.12/site-packages/ff.pth"))
+        # the runtime ETL image's .pth files: the allowed ff.pth, or STUB_RT_PTH's list
+        print(os.environ.get("STUB_RT_PTH", "/opt/venv/lib/python3.12/site-packages/ff.pth"))
     elif "os.walk" in script:
         if os.environ.get("STUB_RT_HOLDS"):
             print(os.environ["STUB_RT_HOLDS"])
@@ -1428,7 +1427,7 @@ RT_LINES = [
     " .git or .env",
     "images: the runtime ETL image's /opt/ff carries the tree's LICENSE, NOTICE, THIRD_PARTY_LICENSES and "
     "THIRD_PARTY_NOTICES.md",
-    "images: the runtime ETL image's .pth files are the allowed two",
+    "images: the runtime ETL image's one .pth file is the allowed ff.pth",
     "images: uid 12345 validates examples/minimal in the runtime ETL image: config OK (2 files, 1 accounts)",
     "images: uid 12345 ingests it into a world-writable data directory",
     "images: from a directory holding an etl package, uid 12345 imports the image's own (/opt/ff/etl), with HOME /tmp",
@@ -1635,8 +1634,7 @@ def test_a_tree_that_is_no_checkout_is_scanned_as_it_is_and_one_without_rules_fa
 
 @pytest.mark.parametrize("env,words", [
     ({"STUB_RT_HOLDS": "/opt/ff/tests"}, "the runtime ETL image holds what it must not"),
-    ({"STUB_RT_PTH": "/opt/venv/lib/python3.12/site-packages/_virtualenv.pth\n"
-                     "/opt/venv/lib/python3.12/site-packages/evil.pth\n"
+    ({"STUB_RT_PTH": "/opt/venv/lib/python3.12/site-packages/evil.pth\n"
                      "/opt/venv/lib/python3.12/site-packages/ff.pth"}, "not exactly the allowed"),
     ({"STUB_RT_VALIDATE": "household.yaml: name: missing — add the household's name"}, "printed no 'config OK'"),
     ({"STUB_RT_NO_MANIFEST": "1"}, "wrote no manifest.json"),

@@ -478,10 +478,9 @@ echo "images: the runtime ETL image holds no uv, git, make, curl or dev group, a
 echo "images: the runtime ETL image's /opt/ff carries the tree's LICENSE, NOTICE, THIRD_PARTY_LICENSES and THIRD_PARTY_NOTICES.md"
 # Every .pth file in the runtime ETL image, from a walk of its whole filesystem, against the allowlist: a .pth line
 # that imports runs on every interpreter start (the ingest's and the store's too), so a dependency that ships a new
-# one fails the gate until it is read and added here. Allowed: the venv's own (_virtualenv.pth, uv's) and ff.pth (the
-# Dockerfile's: /opt/ff and /opt/ff/deploy on the path).
-PTH_ALLOWED='/opt/venv/lib/python3.12/site-packages/_virtualenv.pth
-/opt/venv/lib/python3.12/site-packages/ff.pth'
+# one fails the gate until it is read and added here. Allowed: ff.pth alone (the Dockerfile's: /opt/ff and
+# /opt/ff/deploy on the path); uv writes no .pth of its own into a venv on Python 3.10 and later.
+PTH_ALLOWED='/opt/venv/lib/python3.12/site-packages/ff.pth'
 PTH_FOUND="$("${AS_ROOT[@]}" "$ETL_RT_ID" python -c '
 import os
 found = []
@@ -493,7 +492,7 @@ print("\n".join(sorted(found)))
 ')" || { echo "the runtime ETL image's .pth files could not be listed" >&2; exit 1; }
 [ "$PTH_FOUND" = "$PTH_ALLOWED" ] \
   || { printf 'the runtime ETL image holds these .pth files:\n%s\nnot exactly the allowed:\n%s\n' "$PTH_FOUND" "$PTH_ALLOWED" >&2; exit 1; }
-echo "images: the runtime ETL image's .pth files are the allowed two"
+echo "images: the runtime ETL image's one .pth file is the allowed ff.pth"
 # examples/minimal, copied, read-only but for a world-writable data/: validated, then ingested, by uid 12345. The
 # ingest's files are opened up afterwards so this run's cleanup can remove them.
 [ -d "$W/examples/minimal" ] && [ -d "$W/deploy/public" ] \
