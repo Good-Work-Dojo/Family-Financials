@@ -77,7 +77,7 @@ invented demo household and start the dashboard:
 
 ```sh
 mkdir ~/ff-demo && cd ~/ff-demo
-curl -fsSL -o ff https://raw.githubusercontent.com/Good-Work-Dojo/Family-Financials/v1.0.1/ff && chmod 755 ff
+curl -fsSL -o ff https://raw.githubusercontent.com/Good-Work-Dojo/Family-Financials/v1.0.2/ff && chmod 755 ff
 ./ff demo        # generates the demo household and prints its passcode once
 ./ff up          # starts the dashboard and prints the address to open
 ```
@@ -106,7 +106,7 @@ mkdir ~/ff-demo && cp ff ~/ff-demo/ && cd ~/ff-demo
 ```
 
 `./ff build` tags the images with the names and the version `ff` runs by default
-(`ghcr.io/good-work-dojo/family-financials-etl:1.0.1` and `…-web:1.0.1`), so the install uses them and downloads
+(`ghcr.io/good-work-dojo/family-financials-etl:1.0.2` and `…-web:1.0.2`), so the install uses them and downloads
 nothing. A copy of the source unpacked from an archive works the same way. To upgrade a locally built install, see
 [Backup, restore and upgrade](#backup-restore-and-upgrade).
 
@@ -162,7 +162,7 @@ give it to `./ff init`:
 
 ```sh
 curl -fsSL -o ~/ff-answers.yaml \
-  https://raw.githubusercontent.com/Good-Work-Dojo/Family-Financials/v1.0.1/examples/answers.yaml
+  https://raw.githubusercontent.com/Good-Work-Dojo/Family-Financials/v1.0.2/examples/answers.yaml
 chmod 600 ~/ff-answers.yaml          # in a copy of the source: cp examples/answers.yaml ~/ff-answers.yaml instead
 # edit ~/ff-answers.yaml: your names, time zone and a passcode of your own
 ./ff init --answers ~/ff-answers.yaml
@@ -472,7 +472,7 @@ says how to go back: `cp .env.previous .env` (and `cp compose.yaml.previous comp
 install's too.
 
 **Pinning the images by digest.** A tag can be moved; a digest cannot. To run exactly the images you checked, name
-each by its digest in `.env`, as `FF_IMAGE_ETL=ghcr.io/good-work-dojo/family-financials-etl:1.0.1@sha256:…` and the
+each by its digest in `.env`, as `FF_IMAGE_ETL=ghcr.io/good-work-dojo/family-financials-etl:1.0.2@sha256:…` and the
 same for `FF_IMAGE_WEB` (`docker buildx imagetools inspect` on an image prints its digest); `./ff upgrade --to`
 replaces the pin with the new release's tag.
 

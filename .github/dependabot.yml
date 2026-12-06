@@ -27,6 +27,14 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    # A new Python minor or major version (3.12 to 3.13 and later) and a new Node major version are each their own
+    # tested change, never a routine bump: the digest and patch updates of the current lines still arrive. Set
+    # 2026-12-06, when Python 3.15 and Node 25 (not a long-term-support release) were declined.
+    ignore:
+      - dependency-name: python
+        update-types: [version-update:semver-minor, version-update:semver-major]
+      - dependency-name: node
+        update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
     directory: /
     schedule:

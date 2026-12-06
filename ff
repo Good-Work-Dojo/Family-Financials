@@ -18,7 +18,7 @@
 # compose --project-directory "$FF_HOME" -f "$FF_HOME/compose.yaml"`, split on spaces (a harness's own project).
 set -eu
 COMPOSE_MIN=2.20                                    # the oldest Docker Compose v2 this release runs with
-DEFAULT_ETL=ghcr.io/good-work-dojo/family-financials-etl:1.0.1 DEFAULT_WEB=ghcr.io/good-work-dojo/family-financials-web:1.0.1  # compose.yaml's defaults
+DEFAULT_ETL=ghcr.io/good-work-dojo/family-financials-etl:1.0.2 DEFAULT_WEB=ghcr.io/good-work-dojo/family-financials-web:1.0.2  # compose.yaml's defaults
 NL="$(printf '\n.')"; NL="${NL%.}"                  # a line break
 say() { printf 'ff: %s\n' "$*" >&2; }
 die() { say "$*"; exit 2; }

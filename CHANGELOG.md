@@ -2,7 +2,21 @@
 
 Every release of Family Financials is listed here, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
-A release's images are tagged with its version (`1.0.1`), which `./ff upgrade --to` takes.
+A release's images are tagged with its version (`1.0.2`), which `./ff upgrade --to` takes.
+
+## [1.0.2]
+
+Updated dependencies; nothing about how the app works changes.
+
+To upgrade from 1.0.1, run `./ff upgrade --to 1.0.2`, then copy this release's `ff` over your install's.
+
+### Changed
+
+- The ETL's Python packages: PyYAML 6.0.4, certifi 2026.11.20 (the bank feed's certificate bundle), and the optional
+  AI step's Anthropic 2.12.0 and OpenAI 3.57.0 clients, each a release at least 14 days old.
+- The dashboard's packages: React Router 7.18.6, TanStack Virtual 3.14.28, Day.js 1.11.23, Tailwind CSS 4.3.5 and
+  Zod 4.6.7, with the test and lint tools.
+- The images are built with uv 0.13.12, which no longer writes its own `.pth` file into the ETL's environment.
 
 ## [1.0.1]
 
@@ -104,5 +118,6 @@ The first public release.
   reaches holds no bank credential.
 - Multi-architecture images (amd64 and arm64) and a demo of the dashboard that runs in the browser alone.
 
+[1.0.2]: https://github.com/Good-Work-Dojo/Family-Financials/releases/tag/v1.0.2
 [1.0.1]: https://github.com/Good-Work-Dojo/Family-Financials/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Good-Work-Dojo/Family-Financials/releases/tag/v1.0.0

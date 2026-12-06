@@ -30,7 +30,7 @@ from typing import BinaryIO
 ROOT = Path(__file__).resolve().parent.parent
 # the release's version, as pyproject.toml states it (tests pin it to pyproject.toml, app/package.json, the default
 # images in compose.yaml and ff, and the images' version label)
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 ENV_FILE = ".env"
 ENV_PREVIOUS = ".env.previous"
 COMPOSE_FILE = "compose.yaml"
@@ -333,6 +333,7 @@ COMPOSE_NEW = "compose.yaml.new"
 SHIPPED_COMPOSE = frozenset({
     "4c2213c8135bb7fd769f40363e24f8137d72fcfb38a1528b0fd7e5a553a708ff",   # 1.0.0
     "787232dd7581c8a42de7de18f91ea52f58c40e98686416fb1952adc71eed37d1",   # 1.0.1
+    "baef20fec964bd30aee2ae5446a434ca0d14ea2d176ae92048f6ce158b3740cd",   # 1.0.2
 })
 
 
